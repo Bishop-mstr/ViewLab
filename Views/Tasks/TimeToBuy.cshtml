@@ -1,0 +1,7 @@
+@using ViewLab.Services
+@inject ITimeService TimeService
+
+<div class="alert alert-info mt-3">
+    <h4>It's time to shopping!</h4>
+    <p>Time for shopping tomorrow: <strong>@TimeService.GetTimeForTomorrow().ToString("dd.MM.yyyy HH:mm:ss")</strong></p>
+</div>

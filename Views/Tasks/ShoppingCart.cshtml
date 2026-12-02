@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Shopping Cart";
+    var dates = ViewBag.DeliveryDates as List<string> ?? new List<string>();
+    var productKeys = ViewBag.ProductKeys as List<string> ?? new List<string>();
+}
+
+<h1>Your shopping cart</h1>
+
+@using (Html.BeginForm("ShoppingCart", "Tasks", FormMethod.Post))
+{
+    <div class="mb-3">
+        <label class="form-label">Input your fullname:</label><br />
+        @Html.TextBox("fullName", null, new { @class = "form-control w-50", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Input your address:</label><br />
+        @Html.TextBox("address", null, new { @class = "form-control w-50", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Select supermarket:</label><br />
+        @Html.DropDownList("supermarket", (SelectList)ViewBag.SuperMarkets, new { @class = "form-select w-50" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Choose delivery date:</label><br />
+        @for (int i = 0; i < dates.Count; i++)
+        {
+            <div class="form-check">
+                @Html.RadioButton("deliveryDate", dates[i], i == 0, new { @class = "form-check-input", id = $"date_{i}" })
+                <label class="form-check-label" for="date_@i">@dates[i]</label>
+            </div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Select products:</label><br />
+        @Html.ListBox("products", new MultiSelectList(productKeys), new { @class = "form-select w-50", size = "5" })
+    </div>
+
+    <input type="submit" value="Send" class="btn btn-primary" />
+}
+
+@if (ViewBag.Result != null)
+{
+    <div class="alert alert-success mt-4">
+        @ViewBag.Result
+    </div>
+}

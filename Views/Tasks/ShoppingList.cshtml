@@ -1,0 +1,26 @@
+@model Dictionary<string, int>
+@{
+    ViewData["Title"] = "Shopping List";
+}
+
+<h1>Our shopping list</h1>
+
+<table class="table table-bordered w-50">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Key</td>
+                <td>@item.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("TimeToBuy")

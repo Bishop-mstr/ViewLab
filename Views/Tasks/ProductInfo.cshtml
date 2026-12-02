@@ -1,0 +1,32 @@
+@using ViewLab.Models
+@{
+    ViewData["Title"] = "Product Info";
+
+    var products = new List<Product>
+    {
+        new Product { Name = "Bread", Price = 25.50 },
+        new Product { Name = "Milk", Price = 42.00 },
+        new Product { Name = "Cheese", Price = 120.75 },
+        new Product { Name = "Apples", Price = 35.20 }
+    };
+}
+
+<h1>Information about products</h1>
+
+<table class="table table-striped w-50">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("F2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
